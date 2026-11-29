@@ -65,6 +65,17 @@ export default function RootLayout({
       lang="ja"
       className={`${shippori.variable} ${notoJp.variable} ${cormorant.variable} ${jakarta.variable}`}
     >
+      {/* GitHub Pages は応答ヘッダーを足せないので、保護の指定は meta で入れる。
+          外部の読み込み先（解析タグ、地図、動画など）を足すときは、ここにも足す。 */}
+      {process.env.NODE_ENV === "production" && (
+        <head>
+          <meta
+            httpEquiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"
+          />
+          <meta name="referrer" content="strict-origin-when-cross-origin" />
+        </head>
+      )}
       <body>
         <OrganizationJsonLd />
         {children}

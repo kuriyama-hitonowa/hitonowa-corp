@@ -80,7 +80,7 @@ sed -i \
   -e 's/y\.ogawa@hitono-wa\.com/info@hitono-wa.com/g' \
   -e 's/担当の小川より/担当より/g' \
   "$ROOT"/src/components/*.tsx
-sed -i '/お急ぎの場合はお電話（090-3515-3864）でも承っております。/d' "$ROOT/src/components/ContactSection.tsx"
+sed -i '/お急ぎの場合はお電話（[0-9-]*）でも承っております。/d' "$ROOT/src/components/ContactSection.tsx"
 
 echo "▶ Philosophy の代表署名ブロックを除去（サイト方針で非表示）"
 #   {/* Signature / Representative */} コメント〜ラッパー div の閉じ（</div> 4個）まで削除。
