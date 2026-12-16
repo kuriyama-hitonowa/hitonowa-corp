@@ -239,6 +239,32 @@ function Brand() {
   );
 }
 
+/** お客様の声。文面は site.ts の voices（実際にいただいた文面の抜粋だけを載せる） */
+function Voice() {
+  return (
+    <section className="sec sec-paper" id="voice">
+      <div className="wrap">
+        <div className="sh">
+          <span className="eyebrow">Voice</span>
+          <h2>お客様の声</h2>
+        </div>
+        <div className="vo-wrap">
+          {site.voices.map((v) => (
+            <figure className="vo rv" key={v.body}>
+              <blockquote>「{v.body}」</blockquote>
+              <figcaption>
+                <b>{v.from}</b>
+                <span>{v.scene}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <p className="vo-note">いただいたメールから、一部を抜粋して掲載しています。</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Company() {
   const c = site.company;
   return (
@@ -436,6 +462,7 @@ export default function PremiumHome() {
         <About />
         <Business />
         <Brand />
+        <Voice />
         <Company />
         <Contact />
       </main>

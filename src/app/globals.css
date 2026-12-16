@@ -210,6 +210,15 @@ body::after {
 .brand-act { margin-top: 38px; }
 @media (min-width: 900px) { .brand-grid { grid-template-columns: 0.85fr 1.15fr; } }
 
+/* ---------- Voice（お客様の声） ---------- */
+.vo + .vo { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--hair); }
+.vo { margin: 0; }
+.vo blockquote { margin: 0; max-width: 32em; font-family: var(--font-shippori), serif; font-weight: 500; font-size: clamp(18px, 1.9vw, 26px); line-height: 2.1; letter-spacing: 0.06em; color: var(--ink); text-indent: -0.5em; word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+.vo figcaption { margin-top: 30px; display: grid; gap: 8px; font-size: 14px; line-height: 1.9; letter-spacing: 0.06em; color: var(--t-2); font-weight: 400; }
+.vo figcaption b { font-weight: 500; color: var(--ink); }
+.vo-note { margin-top: 34px; font-size: 12px; letter-spacing: 0.06em; color: var(--t-2); }
+@media (min-width: 900px) { .vo-wrap { padding-left: 320px; } }
+
 /* ---------- Company ---------- */
 .co { border-top: 1px solid var(--hair); }
 .co-row { display: grid; gap: 8px; padding: 28px 0; border-bottom: 1px solid var(--hair); }
